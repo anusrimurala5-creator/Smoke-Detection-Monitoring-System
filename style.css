@@ -1,0 +1,59 @@
+:root {
+  --navy: #172431; --panel: #fff; --bg: #f3f6f9; --text: #1d2935;
+  --muted: #667482; --blue: #356b9d; --green: #299b70; --amber: #e6a13b;
+  --orange: #e66a35; --red: #bd3d35; --line: #e2e8ee;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: Arial, sans-serif; }
+.topbar { background: var(--navy); color: white; padding: 34px max(22px, calc((100% - 1120px)/2)); display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+.eyebrow { color: #f2a34b; letter-spacing: 2px; font-size: 11px; font-weight: bold; }
+h1 { margin: 8px 0; font-size: clamp(25px, 4vw, 38px); }
+.subtitle { color: #c8d2dc; margin: 0; }
+.prototype-tag { border: 1px solid #e6a13b; color: #ffd28c; padding: 9px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; white-space: nowrap; }
+.container { max-width: 1120px; margin: 24px auto; padding: 0 18px; }
+.notice { background: #fff4df; border-left: 4px solid var(--amber); padding: 14px 16px; border-radius: 8px; line-height: 1.5; font-size: 14px; }
+.toolbar, .panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.toolbar { margin: 26px 0 16px; }
+h2 { margin: 0; font-size: 19px; }
+.toolbar p, .muted { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+button { border: 0; background: var(--blue); color: white; border-radius: 7px; padding: 11px 16px; cursor: pointer; font-weight: bold; }
+button:hover { filter: brightness(.93); }
+button.secondary { background: #e8eef4; color: #33485b; padding: 8px 11px; }
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.metric, .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 11px; padding: 18px; box-shadow: 0 3px 12px #15253608; }
+.metric span { display: block; color: var(--muted); font-size: 13px; }
+.metric strong { display: block; font-size: 27px; margin: 9px 0 4px; }
+.metric small { color: #84909b; }
+.content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.panel-heading { margin-bottom: 16px; }
+.zone-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 15px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.zone-row p { color: var(--muted); font-size: 13px; margin: 5px 0 0; }
+.status { border-radius: 20px; padding: 7px 12px; font-size: 12px; font-weight: bold; }
+.normal { background: #e4f5ed; color: #18764f; }
+.advisory { background: #fff1d8; color: #98600c; }
+.warning { background: #ffe6d8; color: #a8491b; }
+.severe { background: #fbe4e2; color: #a52d28; }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; color: var(--muted); font-size: 11px; margin-top: 15px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.normal-dot { background: var(--green); } .advisory-dot { background: var(--amber); }
+.warning-dot { background: var(--orange); } .severe-dot { background: var(--red); }
+.alert { border-radius: 9px; padding: 15px; line-height: 1.5; }
+.alert p { margin: 5px 0 0; font-size: 13px; }
+.normal-alert { background: #e8f6ef; color: #176b49; }
+.advisory-alert { background: #fff3dc; color: #87570c; }
+.warning-alert { background: #ffeadf; color: #98451c; }
+.severe-alert { background: #fbe8e6; color: #9f2e29; }
+.small { font-size: 11px; line-height: 1.5; margin-top: 12px; }
+.history { padding-left: 20px; margin: 0; }
+.history li { padding: 7px 0; font-size: 13px; border-bottom: 1px solid var(--line); }
+.history .empty { color: var(--muted); list-style: none; }
+.rules { margin-top: 14px; }
+.rules ul { color: var(--muted); line-height: 1.8; font-size: 13px; padding-left: 20px; }
+footer { text-align: center; color: #84909b; padding: 20px; font-size: 12px; }
+@media (max-width: 720px) {
+  .topbar { display: block; padding: 26px 20px; }
+  .prototype-tag { display: inline-block; margin-top: 16px; }
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  .content-grid { grid-template-columns: 1fr; }
+  .toolbar { align-items: flex-start; flex-direction: column; }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smoke Detection Monitoring System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">IOT SAFETY MONITORING • PROTOTYPE</p>
+      <h1>Smoke Detection Monitoring System</h1>
+      <p class="subtitle">A sample dashboard for monitoring room conditions and alert levels.</p>
+    </div>
+    <span class="prototype-tag">SIMULATED DATA</span>
+  </header>
+
+  <main class="container">
+    <section class="notice">
+      <strong>Prototype notice:</strong> This dashboard uses sample readings generated in the browser.
+      It is not connected to ESP32 hardware or Firebase and must not be used as a real fire-safety system.
+    </section>
+
+    <section class="toolbar">
+      <div>
+        <h2>Live monitoring</h2>
+        <p id="lastUpdated">Waiting for first update…</p>
+      </div>
+      <button id="simulateBtn">Generate sample readings</button>
+    </section>
+
+    <section class="metrics" aria-label="Sensor readings">
+      <article class="metric"><span>Smoke</span><strong id="smokeValue">180 ppm</strong><small>MQ-2 • sample</small></article>
+      <article class="metric"><span>Carbon monoxide</span><strong id="coValue">18 ppm</strong><small>MQ-7 • sample</small></article>
+      <article class="metric"><span>Temperature</span><strong id="tempValue">29 °C</strong><small>DHT22 • sample</small></article>
+      <article class="metric"><span>Humidity</span><strong id="humidityValue">55%</strong><small>DHT22 • sample</small></article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel">
+        <div class="panel-heading"><h2>Zone status</h2><span class="muted">Demo zone</span></div>
+        <div class="zone-row">
+          <div><strong>Room 01</strong><p>Smoke, CO, temperature and humidity</p></div>
+          <span id="zoneStatus" class="status normal">Normal</span>
+        </div>
+        <div class="legend"><span class="dot normal-dot"></span> Normal <span class="dot advisory-dot"></span> Advisory <span class="dot warning-dot"></span> Warning <span class="dot severe-dot"></span> Severe</div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading"><h2>Current alert</h2></div>
+        <div id="alertBox" class="alert normal-alert">
+          <strong id="alertTitle">No active alert</strong>
+          <p id="alertMessage">Readings are currently within the sample limits.</p>
+        </div>
+        <p class="muted small">Alert levels follow the example thresholds listed in the project presentation.</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><h2>Alert history</h2><button class="secondary" id="clearBtn">Clear history</button></div>
+      <ul id="history" class="history"><li class="empty">No alerts recorded in this session.</li></ul>
+    </section>
+
+    <section class="panel rules">
+      <h2>Demo alert rules</h2>
+      <ul>
+        <li>Smoke above 300 ppm: Advisory; above 600 ppm: Warning; above 1000 ppm: Severe.</li>
+        <li>Temperature above 57 °C: Severe; temperature rise of 8 °C in one minute: Warning (not simulated in this basic demo).</li>
+        <li>Carbon monoxide above 50 ppm: Warning; above 200 ppm: Severe.</li>
+        <li>No sensor data for 2 minutes: Warning (not simulated in this basic demo).</li>
+      </ul>
+    </section>
+  </main>
+  <footer>Software Engineering PBL • SDMS demonstration prototype</footer>
+  <script src="script.js"></script>
+</body>
+</html>
